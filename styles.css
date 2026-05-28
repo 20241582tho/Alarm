@@ -1,0 +1,1052 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+    --bg-primary: #0a0c16;
+    --bg-glow-1: #1f1b40;
+    --bg-glow-2: #091c24;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-hover-bg: rgba(255, 255, 255, 0.07);
+    
+    --text-primary: #f1f3f9;
+    --text-muted: #8b9bb4;
+    
+    --accent-blue: #00d2ff;
+    --accent-purple: #9d4edd;
+    --accent-pink: #ff007f;
+    --accent-green: #00f5d4;
+    
+    --neon-blue-glow: 0 0 15px rgba(0, 210, 255, 0.4);
+    --neon-purple-glow: 0 0 15px rgba(157, 78, 221, 0.4);
+    --neon-pink-glow: 0 0 15px rgba(255, 0, 127, 0.4);
+    --neon-green-glow: 0 0 15px rgba(0, 245, 212, 0.4);
+    
+    --shadow-main: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 유기적인 오로라 배경 */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(150px);
+    z-index: -1;
+    opacity: 0.45;
+    pointer-events: none;
+    animation: float-bg 20s infinite alternate ease-in-out;
+}
+
+body::before {
+    background: radial-gradient(circle, var(--accent-purple) 0%, transparent 70%);
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    background: radial-gradient(circle, var(--accent-blue) 0%, transparent 70%);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -10s;
+}
+
+@keyframes float-bg {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        transform: translate(100px, 80px) scale(1.2);
+    }
+}
+
+/* 메인 프레임 컨테이너 */
+.app-container {
+    width: 95%;
+    max-width: 900px;
+    height: 800px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 24px;
+    box-shadow: var(--shadow-main);
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+}
+
+/* 왼쪽 패널: 메인 클락 & 아날로그 시계 */
+.sidebar {
+    background: rgba(0, 0, 0, 0.2);
+    border-right: 1px solid var(--glass-border);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 24px;
+    height: 24px;
+    fill: var(--accent-blue);
+    filter: drop-shadow(0 0 5px var(--accent-blue));
+}
+
+.brand-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 아날로그 시계 */
+.analog-clock-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 20px 0;
+}
+
+.analog-clock {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.02);
+    border: 2px solid var(--glass-border);
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.analog-clock::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* 시계 바늘 */
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    border-radius: 4px;
+    z-index: 5;
+    transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44);
+}
+
+.hour-hand {
+    width: 4px;
+    height: 55px;
+    background: var(--text-primary);
+    margin-left: -2px;
+}
+
+.minute-hand {
+    width: 3px;
+    height: 75px;
+    background: var(--accent-purple);
+    margin-left: -1.5px;
+    box-shadow: 0 0 5px var(--accent-purple);
+}
+
+.second-hand {
+    width: 2px;
+    height: 85px;
+    background: var(--accent-pink);
+    margin-left: -1px;
+    box-shadow: 0 0 8px var(--accent-pink);
+    transition: transform 0.1s cubic-bezier(0.4, 2.3, 0.3, 1);
+}
+
+/* 시계 숫자/눈금 표시 */
+.clock-mark {
+    position: absolute;
+    width: 2px;
+    height: 8px;
+    background: var(--glass-border);
+    top: 6px;
+    left: 50%;
+    margin-left: -1px;
+    transform-origin: center 94px;
+}
+
+.clock-mark.major {
+    height: 12px;
+    width: 3px;
+    background: var(--text-muted);
+}
+
+/* 디지털 정보 */
+.digital-info {
+    text-align: center;
+    width: 100%;
+}
+
+.digital-time {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text-primary);
+    text-shadow: 0 0 15px rgba(241, 243, 249, 0.15);
+    margin-bottom: 5px;
+}
+
+.digital-seconds {
+    font-size: 1.5rem;
+    color: var(--accent-blue);
+    font-weight: 400;
+    margin-left: 2px;
+}
+
+.digital-date {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* 오른쪽 메인 패널 */
+.main-content {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 탭 바 */
+.tab-navigation {
+    display: flex;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.15);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--glass-border);
+    margin-bottom: 25px;
+    width: fit-content;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    padding: 10px 24px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.tab-btn.active {
+    color: var(--accent-blue);
+    background: var(--glass-hover-bg);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    text-shadow: 0 0 8px rgba(0, 210, 255, 0.3);
+}
+
+.tab-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+/* 탭 컨텐츠 영역 */
+.tab-panes {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.tab-pane {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: translateY(15px);
+    pointer-events: none;
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+}
+
+.tab-pane.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+/* --- 알람 탭 스타일 --- */
+.alarm-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.alarm-creator {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.alarm-creator h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.alarm-form-row {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.time-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    padding: 10px 15px;
+    border-radius: 12px;
+    flex: 1;
+}
+
+.time-input-group input {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    font-weight: 700;
+    width: 55px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    outline: none;
+}
+
+.time-input-group input::-webkit-outer-spin-button,
+.time-input-group input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.time-input-group span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.meridiem-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.meridiem-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.meridiem-btn.active {
+    background: var(--accent-blue);
+    color: #000;
+    box-shadow: var(--neon-blue-glow);
+    border-color: var(--accent-blue);
+}
+
+.label-input {
+    flex: 1.5;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    padding: 14px 18px;
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.label-input:focus {
+    border-color: var(--accent-blue);
+    box-shadow: var(--neon-blue-glow);
+}
+
+.weekday-selector {
+    display: flex;
+    justify-content: space-between;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+}
+
+.weekday-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.weekday-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+}
+
+.weekday-btn.active {
+    background: var(--accent-purple);
+    color: var(--text-primary);
+    box-shadow: var(--neon-purple-glow);
+}
+
+.add-alarm-btn {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    color: var(--bg-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 15px rgba(0, 210, 255, 0.2);
+}
+
+.add-alarm-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 210, 255, 0.4);
+}
+
+.add-alarm-btn:active {
+    transform: translateY(0);
+}
+
+/* 알람 리스트 */
+.alarm-list-container {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.alarm-list-container::-webkit-scrollbar {
+    width: 5px;
+}
+
+.alarm-list-container::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 10px;
+}
+
+.alarm-list-title {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.alarm-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.no-alarms-msg {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    padding: 30px 0;
+    border: 1px dashed var(--glass-border);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.alarm-item {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition-smooth);
+}
+
+.alarm-item:hover {
+    background: var(--glass-hover-bg);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.alarm-item.disabled {
+    opacity: 0.5;
+}
+
+.alarm-item-time {
+    display: flex;
+    flex-direction: column;
+}
+
+.alarm-item-time-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.1;
+}
+
+.alarm-item-time-text span {
+    font-size: 0.9rem;
+    margin-left: 5px;
+    font-weight: 400;
+}
+
+.alarm-item-details {
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.alarm-item-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.alarm-item-days {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.alarm-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* 토글 스위치 */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: .3s;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: var(--text-muted);
+    transition: .3s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: rgba(0, 245, 212, 0.2);
+    border-color: var(--accent-green);
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+    background-color: var(--accent-green);
+    box-shadow: var(--neon-green-glow);
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    transition: var(--transition-smooth);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.delete-btn:hover {
+    color: var(--accent-pink);
+    background: rgba(255, 0, 127, 0.1);
+}
+
+.delete-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+/* --- 타이머 탭 스타일 --- */
+.timer-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    height: 100%;
+    align-items: center;
+}
+
+.timer-circle-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 250px;
+    height: 250px;
+    justify-self: center;
+}
+
+.timer-svg {
+    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+}
+
+.timer-circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.03);
+    stroke-width: 6;
+}
+
+.timer-circle-progress {
+    fill: none;
+    stroke: var(--accent-blue);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 628;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.1s linear;
+    filter: drop-shadow(0 0 5px rgba(0, 210, 255, 0.5));
+}
+
+.timer-display {
+    position: absolute;
+    font-size: 2.8rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    text-shadow: var(--neon-blue-glow);
+}
+
+.timer-setup {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.timer-spinners {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.spinner-field {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    padding: 10px;
+    border-radius: 12px;
+    width: 70px;
+}
+
+.spinner-field input {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    text-align: center;
+    width: 100%;
+    outline: none;
+}
+
+.spinner-field label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.timer-presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.preset-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.preset-btn:hover {
+    background: var(--glass-hover-bg);
+    border-color: var(--accent-blue);
+}
+
+.control-btn-group {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-control {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-control-start {
+    background: var(--accent-blue);
+    color: #000;
+    box-shadow: 0 4px 15px rgba(0, 210, 255, 0.2);
+}
+
+.btn-control-start:hover {
+    box-shadow: 0 6px 20px rgba(0, 210, 255, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-control-pause {
+    background: var(--accent-purple);
+    color: var(--text-primary);
+    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.2);
+}
+
+.btn-control-pause:hover {
+    box-shadow: 0 6px 20px rgba(157, 78, 221, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-control-reset {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+}
+
+.btn-control-reset:hover {
+    background: var(--glass-hover-bg);
+    border-color: var(--text-muted);
+}
+
+/* --- 스톱워치 탭 스타일 --- */
+.stopwatch-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    height: 100%;
+    align-items: center;
+}
+
+.stopwatch-display-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.stopwatch-display {
+    font-size: 3.5rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-primary);
+    text-shadow: var(--neon-purple-glow);
+    display: flex;
+    align-items: baseline;
+}
+
+.stopwatch-ms {
+    font-size: 1.8rem;
+    color: var(--accent-purple);
+    margin-left: 4px;
+}
+
+.lap-list-wrap {
+    height: 100%;
+    max-height: 380px;
+    display: flex;
+    flex-direction: column;
+}
+
+.lap-list-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.lap-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.lap-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.lap-list::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 10px;
+}
+
+.lap-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    font-size: 0.95rem;
+}
+
+.lap-item:nth-child(even) {
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.lap-item-no {
+    color: var(--accent-purple);
+    font-weight: 600;
+}
+
+.lap-item-time {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* --- 알람 울림 전체 오버레이 --- */
+.alarm-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(5, 6, 12, 0.95);
+    backdrop-filter: blur(35px);
+    -webkit-backdrop-filter: blur(35px);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.alarm-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.alarm-ringing-box {
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.alarm-bell-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 0, 127, 0.1);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--accent-pink);
+    color: var(--accent-pink);
+    box-shadow: var(--neon-pink-glow);
+    animation: ring-shake 0.5s infinite alternate ease-in-out, pulse-glow 2s infinite ease-in-out;
+}
+
+.alarm-bell-icon svg {
+    width: 40px;
+    height: 40px;
+    fill: currentColor;
+}
+
+@keyframes ring-shake {
+    0% { transform: rotate(-15deg); }
+    100% { transform: rotate(15deg); }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 15px rgba(255, 0, 127, 0.4); }
+    50% { box-shadow: 0 0 35px rgba(255, 0, 127, 0.8); }
+}
+
+.ringing-title {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    text-shadow: var(--neon-pink-glow);
+}
+
+.ringing-label {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+.overlay-btn-group {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-overlay {
+    flex: 1;
+    padding: 18px;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-overlay-dismiss {
+    background: var(--accent-pink);
+    color: var(--text-primary);
+    box-shadow: 0 4px 20px rgba(255, 0, 127, 0.3);
+}
+
+.btn-overlay-dismiss:hover {
+    box-shadow: 0 6px 25px rgba(255, 0, 127, 0.6);
+    transform: translateY(-2px);
+}
+
+.btn-overlay-snooze {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+}
+
+.btn-overlay-snooze:hover {
+    background: var(--glass-hover-bg);
+    border-color: var(--accent-blue);
+}
+
+/* 유틸리티 */
+.hidden {
+    display: none !important;
+}
